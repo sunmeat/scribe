@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(ScribeFrameworks)</TargetFrameworks>
+    <AssemblyName>Sunmeat.Scribe.Core</AssemblyName>
+    <RootNamespace>Sunmeat.Scribe</RootNamespace>
+    <PackageId>Sunmeat.Scribe.Core</PackageId>
+    <Version>1.0.0</Version>
+    <Description>Core document, workbook and presentation models, fluent builders, themes, diagnostics and export contracts for Sunmeat.Scribe.</Description>
+    <PackageTags>documents;document-model;reporting;templates;dotnet;csharp</PackageTags>
+  </PropertyGroup>
+</Project>

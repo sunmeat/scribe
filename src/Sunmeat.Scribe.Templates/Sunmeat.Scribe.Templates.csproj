@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(ScribeFrameworks)</TargetFrameworks>
+    <RootNamespace>Sunmeat.Scribe</RootNamespace>
+    <PackageId>Sunmeat.Scribe.Templates</PackageId>
+    <Version>1.0.0</Version>
+    <Description>Safe DOCX template rendering and mail-merge for Sunmeat.Scribe: cross-run placeholders, nested model paths, formatted values, defaults, cancellation, bounded parallel batch generation and path-traversal protection.</Description>
+    <PackageTags>templates;mailmerge;docx;batch;personalization;dotnet;csharp</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sunmeat.Scribe.Core\Sunmeat.Scribe.Core.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Word\Sunmeat.Scribe.Word.csproj" />
+  </ItemGroup>
+</Project>

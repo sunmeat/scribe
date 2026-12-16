@@ -1,0 +1,87 @@
+name: Rendering and screenshot tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'examples/GalleryGenerator/**'
+      - 'tests/**'
+      - 'assets/**'
+      - '.github/workflows/rendering-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet restore Sunmeat.Scribe.sln
+      - name: Generate gallery from Scribe itself
+        run: dotnet run --project examples/GalleryGenerator -c Release -- examples/gallery/out
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independent parser checks for generated documents
+        run: |
+          python -m pip install --quiet pymupdf python-docx openpyxl python-pptx
+          python - <<'PY'
+          from pathlib import Path
+          import pymupdf
+          from docx import Document
+          from openpyxl import load_workbook
+          from pptx import Presentation
+          root = Path('examples/gallery/out')
+          counts = {'pdf': 0, 'docx': 0, 'xlsx': 0, 'pptx': 0, 'html': 0, 'md': 0}
+          for path in root.rglob('*'):
+              if path.suffix == '.pdf':
+                  with pymupdf.open(path) as doc:
+                      assert doc.page_count >= 1, path
+                      assert any(page.get_text().strip() for page in doc), path
+                  counts['pdf'] += 1
+              elif path.suffix == '.docx':
+                  doc = Document(path)
+                  assert doc.paragraphs, path
+                  counts['docx'] += 1
+              elif path.suffix == '.xlsx':
+                  wb = load_workbook(path, read_only=True, data_only=False)
+                  assert wb.sheetnames, path
+                  counts['xlsx'] += 1
+              elif path.suffix == '.pptx':
+                  prs = Presentation(path)
+                  assert len(prs.slides) >= 1, path
+                  counts['pptx'] += 1
+              elif path.suffix == '.html':
+                  text = path.read_text(encoding='utf-8')
+                  assert '<!doctype html>' in text.lower() and '<script' in text, path
+                  counts['html'] += 1
+              elif path.suffix == '.md':
+                  assert path.read_text(encoding='utf-8').strip(), path
+                  counts['md'] += 1
+          assert counts['pdf'] >= 5 and counts['docx'] >= 1 and counts['xlsx'] >= 1 and counts['pptx'] >= 1, counts
+          print(counts)
+          PY
+      - name: Install PyMuPDF for preview screenshots
+        run: python -m pip install --quiet pymupdf pillow
+      - name: Render PDF previews from generated PDF files
+        run: |
+          python - <<'PY'
+          import pymupdf
+          from pathlib import Path
+          out = Path('docs/screenshots'); out.mkdir(parents=True, exist_ok=True)
+          for source, target in [('business/annual-report.pdf','pdf-report.png'),('education/certificate.pdf','certificate.png'),('business/invoice.pdf','invoice.png')]:
+              with pymupdf.open(Path('examples/gallery/out')/source) as doc:
+                  pix = doc[0].get_pixmap(matrix=pymupdf.Matrix(1.35, 1.35), alpha=False)
+                  pix.save(str(out/target))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gallery
+          path: |
+            examples/gallery/out
+            docs/screenshots

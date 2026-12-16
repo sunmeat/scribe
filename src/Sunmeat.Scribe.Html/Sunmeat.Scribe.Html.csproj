@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(ScribeFrameworks)</TargetFrameworks>
+    <RootNamespace>Sunmeat.Scribe</RootNamespace>
+    <PackageId>Sunmeat.Scribe.Html</PackageId>
+    <Version>1.0.0</Version>
+    <Description>Self-contained semantic HTML reporting for Sunmeat.Scribe with responsive themes, inline SVG charts, interactive searchable tables and accessible markup.</Description>
+    <PackageTags>html;reports;interactive;tables;charts;accessibility;dotnet;csharp</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sunmeat.Scribe.Core\Sunmeat.Scribe.Core.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Charts\Sunmeat.Scribe.Charts.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Barcodes\Sunmeat.Scribe.Barcodes.csproj" />
+  </ItemGroup>
+</Project>

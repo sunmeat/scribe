@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Sunmeat.Scribe</title>
+  <desc id="desc">A layered indigo document with flowing text lines and a warm gold fountain pen nib.</desc>
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#312E81"/>
+      <stop offset="0.62" stop-color="#4338CA"/>
+      <stop offset="1" stop-color="#6D5BD0"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E0E7FF"/>
+      <stop offset="1" stop-color="#A5B4FC"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#B7791F"/>
+      <stop offset="0.45" stop-color="#F1C76A"/>
+      <stop offset="0.75" stop-color="#FDE9B0"/>
+      <stop offset="1" stop-color="#D79A3A"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C7D2FE"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <!-- back page for layered depth -->
+  <rect x="26" y="14" width="76" height="92" rx="12" fill="url(#back)" opacity="0.55" transform="rotate(5 64 64)"/>
+  <!-- main page -->
+  <path d="M23 12h54l25 25v66a11 11 0 0 1-11 11H34a11 11 0 0 1-11-11V23a11 11 0 0 1 11-11Z" fill="url(#page)"/>
+  <!-- folded corner -->
+  <path d="M77 12l25 25H87a10 10 0 0 1-10-10V12Z" fill="url(#fold)"/>
+  <path d="M77 12v15a10 10 0 0 0 10 10h15" fill="none" stroke="#312E81" stroke-width="1.2" opacity="0.35"/>
+  <!-- flowing text lines -->
+  <path d="M36 51h36" stroke="#EEF2FF" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M36 61h43" stroke="#C7D2FE" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M36 70h28" stroke="#C7D2FE" stroke-width="3.4" stroke-linecap="round" opacity="0.9"/>
+  <path d="M36 79h20" stroke="#A5B4FC" stroke-width="3.4" stroke-linecap="round" opacity="0.8"/>
+  <!-- flowing lavender ribbon -->
+  <path d="M32 96c9-7 17-9 28-7" fill="none" stroke="#FDE9B0" stroke-width="3" stroke-linecap="round" opacity="0.95"/>
+  <!-- gold nib / quill -->
+  <path d="M62 104C70 86 86 71 105 61c-3 19-17 36-36 45l-7-2Z" fill="url(#gold)" stroke="#8A5A1C" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M105 61c-14 13-25 27-33 43" fill="none" stroke="#8A5A1C" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M92 73c-6 1-11 4-15 8M84 82c-5 2-9 5-12 9" fill="none" stroke="#FEF3C7" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="70" cy="98" r="2.6" fill="#312E81"/>
+  <path d="M70 100.6L66 111" stroke="#312E81" stroke-width="2" stroke-linecap="round"/>
+</svg>

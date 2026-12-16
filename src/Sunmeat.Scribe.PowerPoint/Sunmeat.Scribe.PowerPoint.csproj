@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(ScribeFrameworks)</TargetFrameworks>
+    <RootNamespace>Sunmeat.Scribe</RootNamespace>
+    <PackageId>Sunmeat.Scribe.PowerPoint</PackageId>
+    <Version>1.0.0</Version>
+    <Description>Editable PPTX presentation generation for Sunmeat.Scribe with themed slides, text, bullets, tables, images, QR codes and layout overflow warnings using the Open XML SDK.</Description>
+    <PackageTags>powerpoint;pptx;presentation;slides;openxml;dotnet;csharp</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="DocumentFormat.OpenXml" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Core\Sunmeat.Scribe.Core.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Charts\Sunmeat.Scribe.Charts.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Barcodes\Sunmeat.Scribe.Barcodes.csproj" />
+  </ItemGroup>
+</Project>

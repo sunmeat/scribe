@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(ScribeFrameworks)</TargetFrameworks>
+    <RootNamespace>Sunmeat.Scribe</RootNamespace>
+    <PackageId>Sunmeat.Scribe.Word</PackageId>
+    <Version>1.0.0</Version>
+    <Description>DOCX generation with styles, tables, images, headers, footers and TOC fields, plus safe Word template editing with cross-run placeholder replacement, powered by the Open XML SDK.</Description>
+    <PackageTags>word;docx;openxml;documents;templates;mailmerge;dotnet;csharp</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="DocumentFormat.OpenXml" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Core\Sunmeat.Scribe.Core.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Charts\Sunmeat.Scribe.Charts.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Barcodes\Sunmeat.Scribe.Barcodes.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(ScribeFrameworks)</TargetFrameworks>
+    <RootNamespace>Sunmeat.Scribe</RootNamespace>
+    <PackageId>Sunmeat.Scribe</PackageId>
+    <Version>1.0.0</Version>
+    <Description>Your data. Beautiful documents. Generate PDF reports, Word documents, Excel spreadsheets, PowerPoint presentations, interactive HTML reports, Markdown, CSV and TSV, charts, themes, certificates, invoices and data-bound Word templates from one fluent .NET API.</Description>
+    <PackageTags>document;documents;pdf;docx;xlsx;pptx;word;excel;powerpoint;reporting;templates;html;markdown;csv;charts;dotnet;csharp</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sunmeat.Scribe.Core\Sunmeat.Scribe.Core.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Pdf\Sunmeat.Scribe.Pdf.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Word\Sunmeat.Scribe.Word.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Excel\Sunmeat.Scribe.Excel.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.PowerPoint\Sunmeat.Scribe.PowerPoint.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Html\Sunmeat.Scribe.Html.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Markdown\Sunmeat.Scribe.Markdown.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Csv\Sunmeat.Scribe.Csv.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Charts\Sunmeat.Scribe.Charts.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Barcodes\Sunmeat.Scribe.Barcodes.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Templates\Sunmeat.Scribe.Templates.csproj" />
+  </ItemGroup>
+</Project>

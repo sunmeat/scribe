@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(ScribeFrameworks)</TargetFrameworks>
+    <RootNamespace>Sunmeat.Scribe</RootNamespace>
+    <PackageId>Sunmeat.Scribe.Csv</PackageId>
+    <Version>1.0.0</Version>
+    <Description>Streaming CSV and TSV export and import for Sunmeat.Scribe with RFC 4180 quoting, configurable culture and optional spreadsheet formula-injection protection.</Description>
+    <PackageTags>csv;tsv;export;import;streaming;dotnet;csharp</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sunmeat.Scribe.Core\Sunmeat.Scribe.Core.csproj" />
+  </ItemGroup>
+</Project>

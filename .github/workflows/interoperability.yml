@@ -1,0 +1,68 @@
+name: Office interoperability
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/Sunmeat.Scribe.Word/**'
+      - 'src/Sunmeat.Scribe.Excel/**'
+      - 'src/Sunmeat.Scribe.PowerPoint/**'
+      - 'examples/GalleryGenerator/**'
+      - '.github/workflows/interoperability.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  libreoffice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Install LibreOffice (headless)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-writer libreoffice-calc libreoffice-impress fonts-dejavu-core fonts-liberation
+      - name: Generate gallery
+        run: dotnet run --project examples/GalleryGenerator -c Release -- examples/gallery/out
+      - name: Open and convert generated files with LibreOffice
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p interop/out
+          files=(
+            examples/gallery/out/business/commercial-proposal.docx
+            examples/gallery/out/education/students.xlsx
+            examples/gallery/out/education/lesson.pptx
+          )
+          for file in "${files[@]}"; do
+            echo "Converting $file"
+            timeout 120s libreoffice --headless --norestore --nolockcheck -env:UserInstallation="file:///tmp/lo-$RANDOM" --convert-to pdf --outdir interop/out "$file"
+          done
+          ls -la interop/out
+          for file in interop/out/*.pdf; do test -s "$file"; done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check converted pages contain text
+        run: |
+          python -m pip install --quiet pymupdf
+          python - <<'PY'
+          from pathlib import Path
+          import pymupdf
+          pdfs = list(Path('interop/out').glob('*.pdf'))
+          assert len(pdfs) == 3, pdfs
+          for path in pdfs:
+              with pymupdf.open(path) as doc:
+                  assert doc.page_count >= 1
+                  text = ' '.join(page.get_text() for page in doc).strip()
+                  assert text, f'LibreOffice produced no text for {path}'
+                  print(path.name, doc.page_count, len(text))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libreoffice-interop
+          path: interop/out

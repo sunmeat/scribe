@@ -1,0 +1,16 @@
+bin/
+obj/
+artifacts/
+TestResults/
+coverage/
+.vs/
+.idea/
+*.user
+*.nupkg
+*.snupkg
+BenchmarkDotNet.Artifacts/
+playground-output/
+demo-output/
+*.tmp
+*.log
+.DS_Store

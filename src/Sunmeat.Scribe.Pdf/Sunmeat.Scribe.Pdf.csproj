@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(ScribeFrameworks)</TargetFrameworks>
+    <RootNamespace>Sunmeat.Scribe</RootNamespace>
+    <PackageId>Sunmeat.Scribe.Pdf</PackageId>
+    <Version>1.0.0</Version>
+    <Description>Searchable PDF generation for Sunmeat.Scribe with a paginating layout engine, tables, headers, footers, bookmarks and embedded DejaVu fonts using PDFsharp.</Description>
+    <PackageTags>pdf;pdf-generation;reports;layout;pdfsharp;dotnet;csharp</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="PDFsharp" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Core\Sunmeat.Scribe.Core.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Charts\Sunmeat.Scribe.Charts.csproj" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Barcodes\Sunmeat.Scribe.Barcodes.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\assets\fonts\DejaVuSans.ttf" LogicalName="Sunmeat.Scribe.Pdf.Fonts.DejaVuSans.ttf" />
+    <EmbeddedResource Include="..\..\assets\fonts\DejaVuSans-Bold.ttf" LogicalName="Sunmeat.Scribe.Pdf.Fonts.DejaVuSans-Bold.ttf" />
+    <EmbeddedResource Include="..\..\assets\fonts\DejaVuSans-Oblique.ttf" LogicalName="Sunmeat.Scribe.Pdf.Fonts.DejaVuSans-Oblique.ttf" />
+    <EmbeddedResource Include="..\..\assets\fonts\DejaVuSans-BoldOblique.ttf" LogicalName="Sunmeat.Scribe.Pdf.Fonts.DejaVuSans-BoldOblique.ttf" />
+    <EmbeddedResource Include="..\..\assets\fonts\DejaVuSansMono.ttf" LogicalName="Sunmeat.Scribe.Pdf.Fonts.DejaVuSansMono.ttf" />
+    <EmbeddedResource Include="..\..\assets\fonts\DejaVuSerif.ttf" LogicalName="Sunmeat.Scribe.Pdf.Fonts.DejaVuSerif.ttf" />
+    <EmbeddedResource Include="..\..\assets\fonts\DejaVuSerif-Bold.ttf" LogicalName="Sunmeat.Scribe.Pdf.Fonts.DejaVuSerif-Bold.ttf" />
+    <None Include="..\..\assets\fonts\LICENSE_DEJAVU" Pack="true" PackagePath="licenses/DejaVu-LICENSE.txt" Visible="false" />
+  </ItemGroup>
+</Project>
