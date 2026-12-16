@@ -580,10 +580,14 @@ Scribe є частиною відкритої екосистеми .NET від S
 | [Sunmeat.Nexus](https://github.com/sunmeat/nexus) | Універсальна HTTP- та API-комунікація |
 | [Sunmeat.Portal](https://github.com/sunmeat/portal) | Універсальні файлові системи й сховища |
 | [Sunmeat.Scribe](https://github.com/sunmeat/scribe) | Універсальна генерація й обробка документів |
+| [Sunmeat.Flux](https://github.com/sunmeat/flux) | Внутрішньопроцесний Mediator, CQRS та Event Bus ([NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Flux/)) |
+| [Sunmeat.Synapse](https://github.com/sunmeat/synapse) | Єдиний API для хмарних і локальних ШІ-моделей, маршрутизація та контроль витрат ([NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Synapse/)) |
 
-Кожна бібліотека створена для самостійного використання, є безкоштовною та відкритою. Scribe 1.0.0 не має обов'язкової залежності від жодного іншого продукту Sunmeat; інтеграційні адаптери (Prism/Pulse/Guard/Diff/Morph/Forge/Lens/Signal/Vault/Nexus/Portal) не входять до 1.0.0 і є цілями розвитку, а не заявами про доступні пакети.
+Кожна бібліотека створена для самостійного використання, є безкоштовною та відкритою. Scribe 1.0.0 не має обов'язкової залежності від жодного іншого продукту Sunmeat; інтеграційні адаптери (Prism/Pulse/Guard/Diff/Morph/Forge/Lens/Signal/Vault/Nexus/Portal/Flux/Synapse) не входять до 1.0.0 і є цілями розвитку, а не заявами про доступні пакети. Sunmeat.Flux і Sunmeat.Synapse 1.0.0 опубліковано окремо цими проєктами, що відображено в посиланнях NuGet.
 
-[Оглянути проєкти Sunmeat](https://sunmeat.dev/)
+[Оглянути проєкти Sunmeat](https://sunmeat.dev/dotnet)
+
+[Усі опубліковані пакети](https://www.nuget.org/profiles/sunmeat)
 
 [Підтримати екосистему](https://sunmeat.dev/support)
 

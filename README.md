@@ -578,10 +578,14 @@ Scribe is part of the Sunmeat open-source .NET ecosystem.
 | [Sunmeat.Nexus](https://github.com/sunmeat/nexus) | Universal HTTP and API communication |
 | [Sunmeat.Portal](https://github.com/sunmeat/portal) | Universal file systems and storage |
 | [Sunmeat.Scribe](https://github.com/sunmeat/scribe) | Universal document generation and processing |
+| [Sunmeat.Flux](https://github.com/sunmeat/flux) | In-process mediator, CQRS and event bus ([NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Flux/)) |
+| [Sunmeat.Synapse](https://github.com/sunmeat/synapse) | Unified API for cloud and local AI models, routing and cost control ([NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Synapse/)) |
 
-Each library is designed to be independently usable, free, and open source. Scribe 1.0.0 has no mandatory dependency on any other Sunmeat product; integration adapters (Prism/Pulse/Guard/Diff/Morph/Forge/Lens/Signal/Vault/Nexus/Portal) are not shipped in 1.0.0 and are development goals rather than claims of available packages.
+Each library is designed to be independently usable, free, and open source. Scribe 1.0.0 has no mandatory dependency on any other Sunmeat product; integration adapters (Prism/Pulse/Guard/Diff/Morph/Forge/Lens/Signal/Vault/Nexus/Portal/Flux/Synapse) are not shipped in 1.0.0 and are development goals rather than claims of available packages. Sunmeat.Flux and Sunmeat.Synapse 1.0.0 are published separately by those projects, as reflected in their NuGet links.
 
-[Explore Sunmeat projects](https://sunmeat.dev/)
+[Explore Sunmeat projects](https://sunmeat.dev/dotnet)
+
+[All published packages](https://www.nuget.org/profiles/sunmeat)
 
 [Support the ecosystem](https://sunmeat.dev/support)
 
