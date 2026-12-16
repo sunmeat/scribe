@@ -26,13 +26,13 @@ HTML-звіти, сертифікати, рахунки та інші підтр
 
 [English](https://github.com/sunmeat/scribe/blob/main/README.md)
 
-> Статус релізу: **1.0.0 підготовлена у вихідному коді та як локальні NuGet-артефакти**. Жоден пакет ще не опубліковано на NuGet. Бейджі вище набудуть сенсу після публікації. Проєкт використовує ліцензію MIT і не має платних обмежень функціональності.
+> Вільне програмне забезпечення з відкритим кодом під ліцензією MIT, без платних обмежень функціональності.
 
 ## Встановлення
 
-Поточна версія: **1.0.0**, підготовлена до випуску.
+Поточна версія: **1.0.0**.
 
-Встановіть Sunmeat.Scribe з NuGet після публікації:
+Встановіть Sunmeat.Scribe з NuGet:
 
 ```shell
 dotnet add package Sunmeat.Scribe --version 1.0.0
@@ -582,13 +582,13 @@ Scribe є частиною відкритої екосистеми .NET від S
 | [Sunmeat.Signal](https://github.com/sunmeat/signal) | Багатоканальні сповіщення | [NuGet](https://www.nuget.org/packages/Sunmeat.Signal) · [Extensions.DependencyInjection](https://www.nuget.org/packages/Sunmeat.Signal.Extensions.DependencyInjection) |
 | [Sunmeat.Vault](https://github.com/sunmeat/vault) | Криптографія та зберігання секретів | [NuGet](https://www.nuget.org/packages/Sunmeat.Vault) |
 | [Sunmeat.Portal](https://github.com/sunmeat/portal) | Файлові системи, сховища та резервні копії | [NuGet](https://www.nuget.org/packages/Sunmeat.Portal/) |
-| [Sunmeat.Scribe](https://github.com/sunmeat/scribe) **(цей проєкт)** | Створення та обробка документів | 1.0.0: вихідний код і локальні пакети підготовлено; публікація в NuGet очікується |
+| [Sunmeat.Scribe](https://github.com/sunmeat/scribe) **(цей проєкт)** | Створення та обробка документів | [NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Scribe/1.0.0) |
 | [Sunmeat.Flux](https://github.com/sunmeat/flux) | Внутрішньопроцесний Mediator, CQRS та Event Bus | [NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Flux/) |
 | [Sunmeat.Synapse](https://github.com/sunmeat/synapse) | Єдиний API для хмарних і локальних ШІ-моделей, маршрутизація та контроль витрат | [NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Synapse/) |
 
 [Усі опубліковані пакети](https://www.nuget.org/profiles/sunmeat) · [Сайт екосистеми](https://sunmeat.dev/dotnet)
 
-Scribe 1.0.0 не має обов’язкової залежності від жодного іншого продукту Sunmeat; інтеграційні адаптери (Prism/Pulse/Guard/Diff/Morph/Forge/Lens/Signal/Vault/Nexus/Portal/Flux/Synapse) не входять до 1.0.0. Статус публікації належить кожному окремому проєкту Sunmeat і відображений у стовпці NuGet.
+Scribe 1.0.0 не має обов’язкової залежності від жодного іншого продукту Sunmeat; інтеграційні адаптери (Prism/Pulse/Guard/Diff/Morph/Forge/Lens/Signal/Vault/Nexus/Portal/Flux/Synapse) не входять до 1.0.0. Стовпець NuGet містить посилання на пакети окремих проєктів Sunmeat.
 
 [Підтримати екосистему](https://sunmeat.dev/support)
 
