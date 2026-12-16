@@ -566,28 +566,26 @@ dotnet run --project examples/GalleryGenerator -c Release -- ./examples/gallery/
 
 Scribe є частиною відкритої екосистеми .NET від Sunmeat.
 
-| Бібліотека | Призначення |
-| --- | --- |
-| [Sunmeat.Prism](https://github.com/sunmeat/prism) | Універсальна серіалізація |
-| [Sunmeat.Pulse](https://github.com/sunmeat/pulse) | Сучасне логування |
-| [Sunmeat.Guard](https://github.com/sunmeat/guard) | Універсальна валідація |
-| [Sunmeat.Diff](https://github.com/sunmeat/diff) | Універсальне порівняння даних |
-| [Sunmeat.Morph](https://github.com/sunmeat/morph) | Відображення та перетворення об'єктів |
-| [Sunmeat.Forge](https://github.com/sunmeat/forge) | Генерація синтетичних даних |
-| [Sunmeat.Lens](https://github.com/sunmeat/lens) | Інспекція коду й візуалізація архітектури |
-| [Sunmeat.Signal](https://github.com/sunmeat/signal) | Універсальна доставка сповіщень |
-| [Sunmeat.Vault](https://github.com/sunmeat/vault) | Криптографія й захищене сховище секретів |
-| [Sunmeat.Nexus](https://github.com/sunmeat/nexus) | Універсальна HTTP- та API-комунікація |
-| [Sunmeat.Portal](https://github.com/sunmeat/portal) | Універсальні файлові системи й сховища |
-| [Sunmeat.Scribe](https://github.com/sunmeat/scribe) | Універсальна генерація й обробка документів |
-| [Sunmeat.Flux](https://github.com/sunmeat/flux) | Внутрішньопроцесний Mediator, CQRS та Event Bus ([NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Flux/)) |
-| [Sunmeat.Synapse](https://github.com/sunmeat/synapse) | Єдиний API для хмарних і локальних ШІ-моделей, маршрутизація та контроль витрат ([NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Synapse/)) |
+| Бібліотека | Призначення | NuGet / Статус |
+| --- | --- | --- |
+| [Sunmeat.Prism](https://github.com/sunmeat/prism) | Серіалізація та перетворення форматів | [NuGet](https://www.nuget.org/packages/Sunmeat.Prism) |
+| [Sunmeat.Pulse](https://github.com/sunmeat/pulse) | Структуроване логування | [NuGet](https://www.nuget.org/packages/Sunmeat.Pulse) |
+| [Sunmeat.Nexus](https://github.com/sunmeat/nexus) | HTTP-запити та взаємодія з API | [NuGet](https://www.nuget.org/packages/Sunmeat.Nexus) |
+| [Sunmeat.Lens](https://github.com/sunmeat/lens) | Аналіз коду та візуалізація архітектури | [NuGet](https://www.nuget.org/packages/Sunmeat.Lens) · [Roslyn](https://www.nuget.org/packages/Sunmeat.Lens.Roslyn) · [Raster](https://www.nuget.org/packages/Sunmeat.Lens.Raster) |
+| [Sunmeat.Guard](https://github.com/sunmeat/guard) | Валідація та перевірка аргументів | [NuGet](https://www.nuget.org/packages/Sunmeat.Guard) |
+| [Sunmeat.Diff](https://github.com/sunmeat/diff) | Порівняння даних і патчі | [NuGet](https://www.nuget.org/packages/Sunmeat.Diff) |
+| [Sunmeat.Morph](https://github.com/sunmeat/morph) | Зіставлення та перетворення об’єктів | [NuGet](https://www.nuget.org/packages/Sunmeat.Morph) |
+| [Sunmeat.Forge](https://github.com/sunmeat/forge) | Синтетичні та тестові дані | [NuGet](https://www.nuget.org/packages/Sunmeat.Forge) |
+| [Sunmeat.Signal](https://github.com/sunmeat/signal) | Багатоканальні сповіщення | [NuGet](https://www.nuget.org/packages/Sunmeat.Signal) · [Extensions.DependencyInjection](https://www.nuget.org/packages/Sunmeat.Signal.Extensions.DependencyInjection) |
+| [Sunmeat.Vault](https://github.com/sunmeat/vault) | Криптографія та зберігання секретів | [NuGet](https://www.nuget.org/packages/Sunmeat.Vault) |
+| [Sunmeat.Portal](https://github.com/sunmeat/portal) | Файлові системи, сховища та резервні копії | [NuGet](https://www.nuget.org/packages/Sunmeat.Portal/) |
+| [Sunmeat.Scribe](https://github.com/sunmeat/scribe) **(цей проєкт)** | Створення та обробка документів | 1.0.0: вихідний код і локальні пакети підготовлено; публікація в NuGet очікується |
+| [Sunmeat.Flux](https://github.com/sunmeat/flux) | Внутрішньопроцесний Mediator, CQRS та Event Bus | [NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Flux/) |
+| [Sunmeat.Synapse](https://github.com/sunmeat/synapse) | Єдиний API для хмарних і локальних ШІ-моделей, маршрутизація та контроль витрат | [NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Synapse/) |
 
-Кожна бібліотека створена для самостійного використання, є безкоштовною та відкритою. Scribe 1.0.0 не має обов'язкової залежності від жодного іншого продукту Sunmeat; інтеграційні адаптери (Prism/Pulse/Guard/Diff/Morph/Forge/Lens/Signal/Vault/Nexus/Portal/Flux/Synapse) не входять до 1.0.0 і є цілями розвитку, а не заявами про доступні пакети. Sunmeat.Flux і Sunmeat.Synapse 1.0.0 опубліковано окремо цими проєктами, що відображено в посиланнях NuGet.
+[Усі опубліковані пакети](https://www.nuget.org/profiles/sunmeat) · [Сайт екосистеми](https://sunmeat.dev/dotnet)
 
-[Оглянути проєкти Sunmeat](https://sunmeat.dev/dotnet)
-
-[Усі опубліковані пакети](https://www.nuget.org/profiles/sunmeat)
+Scribe 1.0.0 не має обов’язкової залежності від жодного іншого продукту Sunmeat; інтеграційні адаптери (Prism/Pulse/Guard/Diff/Morph/Forge/Lens/Signal/Vault/Nexus/Portal/Flux/Synapse) не входять до 1.0.0. Статус публікації належить кожному окремому проєкту Sunmeat і відображений у стовпці NuGet.
 
 [Підтримати екосистему](https://sunmeat.dev/support)
 

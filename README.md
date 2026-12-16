@@ -564,28 +564,26 @@ The solution separates an immutable format-neutral model, fluent composition, re
 
 Scribe is part of the Sunmeat open-source .NET ecosystem.
 
-| Library | Purpose |
-| --- | --- |
-| [Sunmeat.Prism](https://github.com/sunmeat/prism) | Universal serialization |
-| [Sunmeat.Pulse](https://github.com/sunmeat/pulse) | Modern logging |
-| [Sunmeat.Guard](https://github.com/sunmeat/guard) | Universal validation |
-| [Sunmeat.Diff](https://github.com/sunmeat/diff) | Universal data comparison |
-| [Sunmeat.Morph](https://github.com/sunmeat/morph) | Object mapping and transformation |
-| [Sunmeat.Forge](https://github.com/sunmeat/forge) | Synthetic data generation |
-| [Sunmeat.Lens](https://github.com/sunmeat/lens) | Code inspection and architecture visualization |
-| [Sunmeat.Signal](https://github.com/sunmeat/signal) | Universal notification delivery |
-| [Sunmeat.Vault](https://github.com/sunmeat/vault) | Cryptography and secure secret storage |
-| [Sunmeat.Nexus](https://github.com/sunmeat/nexus) | Universal HTTP and API communication |
-| [Sunmeat.Portal](https://github.com/sunmeat/portal) | Universal file systems and storage |
-| [Sunmeat.Scribe](https://github.com/sunmeat/scribe) | Universal document generation and processing |
-| [Sunmeat.Flux](https://github.com/sunmeat/flux) | In-process mediator, CQRS and event bus ([NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Flux/)) |
-| [Sunmeat.Synapse](https://github.com/sunmeat/synapse) | Unified API for cloud and local AI models, routing and cost control ([NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Synapse/)) |
+| Library | Purpose | NuGet / Status |
+| --- | --- | --- |
+| [Sunmeat.Prism](https://github.com/sunmeat/prism) | Serialization and format conversion | [NuGet](https://www.nuget.org/packages/Sunmeat.Prism) |
+| [Sunmeat.Pulse](https://github.com/sunmeat/pulse) | Structured logging | [NuGet](https://www.nuget.org/packages/Sunmeat.Pulse) |
+| [Sunmeat.Nexus](https://github.com/sunmeat/nexus) | HTTP requests and API communication | [NuGet](https://www.nuget.org/packages/Sunmeat.Nexus) |
+| [Sunmeat.Lens](https://github.com/sunmeat/lens) | Code analysis and architecture visualization | [NuGet](https://www.nuget.org/packages/Sunmeat.Lens) · [Roslyn](https://www.nuget.org/packages/Sunmeat.Lens.Roslyn) · [Raster](https://www.nuget.org/packages/Sunmeat.Lens.Raster) |
+| [Sunmeat.Guard](https://github.com/sunmeat/guard) | Validation and argument checks | [NuGet](https://www.nuget.org/packages/Sunmeat.Guard) |
+| [Sunmeat.Diff](https://github.com/sunmeat/diff) | Data comparison and patches | [NuGet](https://www.nuget.org/packages/Sunmeat.Diff) |
+| [Sunmeat.Morph](https://github.com/sunmeat/morph) | Object mapping and transformation | [NuGet](https://www.nuget.org/packages/Sunmeat.Morph) |
+| [Sunmeat.Forge](https://github.com/sunmeat/forge) | Synthetic data and test fixtures | [NuGet](https://www.nuget.org/packages/Sunmeat.Forge) |
+| [Sunmeat.Signal](https://github.com/sunmeat/signal) | Multichannel notifications | [NuGet](https://www.nuget.org/packages/Sunmeat.Signal) · [Extensions.DependencyInjection](https://www.nuget.org/packages/Sunmeat.Signal.Extensions.DependencyInjection) |
+| [Sunmeat.Vault](https://github.com/sunmeat/vault) | Cryptography and secret storage | [NuGet](https://www.nuget.org/packages/Sunmeat.Vault) |
+| [Sunmeat.Portal](https://github.com/sunmeat/portal) | File systems, storage and backups | [NuGet](https://www.nuget.org/packages/Sunmeat.Portal/) |
+| [Sunmeat.Scribe](https://github.com/sunmeat/scribe) **(this project)** | Document generation and processing | 1.0.0 source and local packages prepared; NuGet publication pending |
+| [Sunmeat.Flux](https://github.com/sunmeat/flux) | In-process Mediator, CQRS and Event Bus | [NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Flux/) |
+| [Sunmeat.Synapse](https://github.com/sunmeat/synapse) | Unified API for cloud and local AI models, routing and cost control | [NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Synapse/) |
 
-Each library is designed to be independently usable, free, and open source. Scribe 1.0.0 has no mandatory dependency on any other Sunmeat product; integration adapters (Prism/Pulse/Guard/Diff/Morph/Forge/Lens/Signal/Vault/Nexus/Portal/Flux/Synapse) are not shipped in 1.0.0 and are development goals rather than claims of available packages. Sunmeat.Flux and Sunmeat.Synapse 1.0.0 are published separately by those projects, as reflected in their NuGet links.
+[All published packages](https://www.nuget.org/profiles/sunmeat) · [Ecosystem website](https://sunmeat.dev/dotnet)
 
-[Explore Sunmeat projects](https://sunmeat.dev/dotnet)
-
-[All published packages](https://www.nuget.org/profiles/sunmeat)
+Scribe 1.0.0 has no mandatory dependency on any other Sunmeat product; integration adapters (Prism/Pulse/Guard/Diff/Morph/Forge/Lens/Signal/Vault/Nexus/Portal/Flux/Synapse) are not shipped in 1.0.0. Published status belongs to each separate Sunmeat project and is shown in the NuGet column.
 
 [Support the ecosystem](https://sunmeat.dev/support)
 
