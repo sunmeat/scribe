@@ -25,13 +25,13 @@ No mandatory Microsoft Office installation.
 
 [Українська](https://github.com/sunmeat/scribe/blob/main/README.uk.md)
 
-> Release status: **1.0.0 is prepared in source and as local NuGet artifacts**. No package has been published to NuGet yet. The badges above become meaningful after publication. The project uses MIT licensing and has no paid feature gates.
+> MIT-licensed, open-source software with no paid feature gates.
 
 ## Install
 
-Current release: **1.0.0**, prepared for release.
+Current version: **1.0.0**.
 
-Install Sunmeat.Scribe from NuGet after publication:
+Install Sunmeat.Scribe from NuGet:
 
 ```shell
 dotnet add package Sunmeat.Scribe --version 1.0.0
@@ -581,13 +581,13 @@ Scribe is part of the Sunmeat open-source .NET ecosystem.
 | [Sunmeat.Signal](https://github.com/sunmeat/signal) | Multichannel notifications | [NuGet](https://www.nuget.org/packages/Sunmeat.Signal) · [Extensions.DependencyInjection](https://www.nuget.org/packages/Sunmeat.Signal.Extensions.DependencyInjection) |
 | [Sunmeat.Vault](https://github.com/sunmeat/vault) | Cryptography and secret storage | [NuGet](https://www.nuget.org/packages/Sunmeat.Vault) |
 | [Sunmeat.Portal](https://github.com/sunmeat/portal) | File systems, storage and backups | [NuGet](https://www.nuget.org/packages/Sunmeat.Portal/) |
-| [Sunmeat.Scribe](https://github.com/sunmeat/scribe) **(this project)** | Document generation and processing | 1.0.0 source and local packages prepared; NuGet publication pending |
+| [Sunmeat.Scribe](https://github.com/sunmeat/scribe) **(this project)** | Document generation and processing | [NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Scribe/1.0.0) |
 | [Sunmeat.Flux](https://github.com/sunmeat/flux) | In-process Mediator, CQRS and Event Bus | [NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Flux/) |
 | [Sunmeat.Synapse](https://github.com/sunmeat/synapse) | Unified API for cloud and local AI models, routing and cost control | [NuGet 1.0.0](https://www.nuget.org/packages/Sunmeat.Synapse/) |
 
 [All published packages](https://www.nuget.org/profiles/sunmeat) · [Ecosystem website](https://sunmeat.dev/dotnet)
 
-Scribe 1.0.0 has no mandatory dependency on any other Sunmeat product; integration adapters (Prism/Pulse/Guard/Diff/Morph/Forge/Lens/Signal/Vault/Nexus/Portal/Flux/Synapse) are not shipped in 1.0.0. Published status belongs to each separate Sunmeat project and is shown in the NuGet column.
+Scribe 1.0.0 has no mandatory dependency on any other Sunmeat product; integration adapters (Prism/Pulse/Guard/Diff/Morph/Forge/Lens/Signal/Vault/Nexus/Portal/Flux/Synapse) are not shipped in 1.0.0. The NuGet column links to each separate Sunmeat package.
 
 [Support the ecosystem](https://sunmeat.dev/support)
 
