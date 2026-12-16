@@ -1,6 +1,6 @@
 # Діаграми, штрихкоди й зображення
 
-`Sunmeat.Scribe.Charts` надає `ScribeCharts.RenderSvg(chart)`, `RenderPng(chart, scale)`, `SaveSvg`, `SavePng` для `ScribeChartDefinition` із `ChartBuilder`.
+Підтримку діаграм включено до єдиного пакета `Sunmeat.Scribe` (внутрішня збірка модуля `Sunmeat.Scribe.Charts`). Вона надає `ScribeCharts.RenderSvg(chart)`, `RenderPng(chart, scale)`, `SaveSvg`, `SavePng` для `ScribeChartDefinition` із `ChartBuilder`.
 
 ```csharp
 var chart = Scribe.Chart()

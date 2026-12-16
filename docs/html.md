@@ -1,6 +1,6 @@
 # HTML reports
 
-`Sunmeat.Scribe.Html` produces one autonomous HTML file: inline CSS, inline JavaScript, base64 images and inline SVG charts. No CDN, fonts, stylesheets, analytics or network calls are required.
+HTML output is included in the single `Sunmeat.Scribe` package (internal module assembly `Sunmeat.Scribe.Html`). It produces one autonomous HTML file: inline CSS, inline JavaScript, base64 images and inline SVG charts. No CDN, fonts, stylesheets, analytics or network calls are required.
 
 ```csharp
 Scribe.Report()

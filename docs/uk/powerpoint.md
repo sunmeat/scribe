@@ -1,6 +1,6 @@
 # Презентації PowerPoint
 
-`Sunmeat.Scribe.PowerPoint` генерує PPTX через Open XML SDK. Вміст лишається редагованим: текст у текстових полях, рідні таблиці DrawingML і фігури-зображення, а не знімки цілих слайдів.
+Підтримку PPTX включено до єдиного пакета `Sunmeat.Scribe` (внутрішня збірка модуля `Sunmeat.Scribe.PowerPoint`). Вона генерує PPTX через Open XML SDK. Вміст лишається редагованим: текст у текстових полях, рідні таблиці DrawingML і фігури-зображення, а не знімки цілих слайдів.
 
 ```csharp
 Scribe.Presentation()

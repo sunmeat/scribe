@@ -1,6 +1,6 @@
 # PDF generation
 
-PDF export is provided by `Sunmeat.Scribe.Pdf` (PDFsharp 6.2.4, MIT). It works on the neutral `ScribeDocument` and has no Office, browser or native PDF library requirement beyond the embedded fonts.
+PDF export is included in the single `Sunmeat.Scribe` package (internal module assembly `Sunmeat.Scribe.Pdf`, using PDFsharp 6.2.4, MIT). It works on the neutral `ScribeDocument` and has no Office, browser or native PDF library requirement beyond the embedded fonts.
 
 ```csharp
 Scribe.Pdf()

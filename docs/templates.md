@@ -1,6 +1,6 @@
 # Templates and mail merge
 
-`Sunmeat.Scribe.Templates` renders DOCX templates with safe placeholders and bounded batch generation.
+Template support is included in the single `Sunmeat.Scribe` package (internal module assembly `Sunmeat.Scribe.Templates`). It renders DOCX templates with safe placeholders and bounded batch generation.
 
 ```csharp
 Scribe.Template("invoice.docx")

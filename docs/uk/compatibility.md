@@ -1,8 +1,10 @@
 # Сумісність
 
-Sunmeat.Scribe 1.0.0 націлено на `net8.0`, `net9.0`, `net10.0` і `net11.0`; усі чотири цілі компілюються. Тестовий проєкт xUnit у цьому середовищі виконується на .NET 10 (встановлені .NET 10 і .NET 11). Runtime-тести на .NET 8/9 **не виконувалися**; еталонні пакети для компіляції відновлено з NuGet.
+Sunmeat.Scribe 1.0.0 націлено на `net8.0`, `net9.0`, `net10.0` і `net11.0`; усі чотири цілі компілюються, а багатоцільовий проєкт xUnit виконує однаковий набір тестів на кожній із них (136 тестів за повний запуск: 34 тести × 4 TFM).
 
-Середовище перевірки: Windows 11 (10.0.26300), x64, .NET SDK 11.0.101, час виконання тестів .NET 10.0.16. Linux, macOS, Docker, ASP.NET Core host, Blazor WASM, MAUI, Native AOT і trimmed publish не запускалися; жодних заяв про перевірку на них немає.
+Локальне середовище: Windows 11 (10.0.26300), x64, .NET SDK 11.0.101. Виконано тести на .NET 8.0.34 (користувацький runtime), 9.0.11, 10.0.16 і 11.0.1. Збірку net8 запущено користувацьким SDK/runtime, бо глобальна інсталяція не містила .NET 8; .NET 9/10/11 використали глобальний SDK 11.0.101. Кожна платформа пройшла всі 34 тести.
+
+Linux, macOS, Docker, ASP.NET Core host, Blazor WASM, MAUI, Native AOT і trimmed publish локально не запускалися. Крос-платформну перевірку виконує матриця GitHub Actions CI на `ubuntu-latest`, `windows-latest` і `macos-latest`; посилання на запуск — у [RELEASE_READINESS.md](https://github.com/sunmeat/scribe/blob/main/RELEASE_READINESS.md). PDFsharp, Open XML SDK, Markdig і ZXing.Net — кросплатформні керовані бібліотеки; нативні ресурси SkiaSharp надаються для Linux, Windows і macOS.
 
 | Формат | Генерація | Читання | Редагування | Примітки |
 | --- | --- | --- | --- | --- |
@@ -14,7 +16,8 @@ Sunmeat.Scribe 1.0.0 націлено на `net8.0`, `net9.0`, `net10.0` і `net
 | Markdown | Так | Так | Через модель | Експорт CommonMark/GFM-підмножини; імпорт Markdig; raw HTML вилучається. |
 | CSV/TSV | Так | Так | Через модель | Потоковий експорт/парсер. |
 | SVG/PNG | Діаграми, штрихкоди | — | — | `ScribeCharts`, `ScribeBarcodes`. |
-| OpenDocument, EPUB, RTF, JSON-документи | Ні | Ні | Ні | Не входять до 1.0.0 (крім JSON даних рахунку). |
+| JSON (пласкі колекції й дані рахунків) | Так | Ні | Ні | `Scribe.Export(objects, path)` серіалізує пласкі табличні колекції; `InvoiceBuilder.ToJson()` серіалізує рахунки. Загальний JSON-рендерер `ScribeDocument` не зареєстровано. |
+| OpenDocument, EPUB, RTF | Ні | Ні | Ні | Плани на майбутні версії; не постачаються. |
 
 ## Перевірка
 

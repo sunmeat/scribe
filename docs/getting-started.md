@@ -1,12 +1,12 @@
 # Getting started
 
-Install the main package (once published on NuGet):
+Install the single package (once published on NuGet):
 
 ```shell
 dotnet add package Sunmeat.Scribe --version 1.0.0
 ```
 
-Until publication, build the packages locally with `dotnet pack -c Release -o artifacts` and add the resulting `artifacts` folder as a local NuGet source.
+Until publication, build the package locally with `dotnet pack src/Sunmeat.Scribe/Sunmeat.Scribe.csproj -c Release --include-symbols -o artifacts` and add the resulting `artifacts` folder as a local NuGet source. It produces only `Sunmeat.Scribe.1.0.0.nupkg` and `Sunmeat.Scribe.1.0.0.snupkg`.
 
 ## Minimal program
 
@@ -19,19 +19,19 @@ Scribe.Excel().Sheet("Users").Table(users).AutoFit().Save("users.xlsx");
 Scribe.Presentation().Slide(slide => slide.Title("Introduction").Paragraph("Welcome.")).Save("intro.pptx");
 ```
 
-The main package references every implemented renderer and registers them on first use. If you reference only a format package directly, add `Sunmeat.Scribe.Core` plus the needed renderer package; renderer lookup succeeds when that assembly is present next to the application.
+The single `Sunmeat.Scribe` package includes every implemented renderer, chart and barcode engine, templates and the core model. Renderers register themselves on first use. You never install module assemblies separately.
 
-## Optional packages
+## Package contents
 
-| Need | Package |
+There are **no optional Scribe packages**. One reference provides every format and helper:
+
+| Need | Provided by |
 | --- | --- |
-| Main facade with all implemented renderers | `Sunmeat.Scribe` |
-| PDF only | `Sunmeat.Scribe.Pdf` + `Sunmeat.Scribe.Core` |
-| DOCX + templates | `Sunmeat.Scribe.Word` + `Sunmeat.Scribe.Templates` + Core |
-| XLSX | `Sunmeat.Scribe.Excel` + Core |
-| PPTX | `Sunmeat.Scribe.PowerPoint` + Core |
-| CSV/TSV only | `Sunmeat.Scribe.Csv` + Core |
-| Charts as PNG/SVG | `Sunmeat.Scribe.Charts` |
+| PDF, DOCX, XLSX, PPTX | module assemblies inside `Sunmeat.Scribe` |
+| HTML, Markdown, CSV/TSV | module assemblies inside `Sunmeat.Scribe` |
+| Charts, QR/barcodes, templates, certificates, invoices, reports | module assemblies inside `Sunmeat.Scribe` |
+
+The module projects remain separate in source (`src/Sunmeat.Scribe.Core`, `src/Sunmeat.Scribe.Pdf`, and so on) but are **not** packed or published as NuGet packages. They are build-time project references of the one deliverable package.
 
 ## Export policies
 

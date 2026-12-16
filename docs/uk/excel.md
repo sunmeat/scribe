@@ -1,6 +1,6 @@
 # Excel
 
-`Sunmeat.Scribe.Excel` генерує й читає XLSX через Open XML SDK. Старий `.xls` і макроси не підтримуються.
+Підтримку XLSX включено до єдиного пакета `Sunmeat.Scribe` (внутрішня збірка модуля `Sunmeat.Scribe.Excel`). Вона генерує й читає XLSX через Open XML SDK. Старий `.xls` і макроси не підтримуються.
 
 ```csharp
 var workbook = Scribe.Excel();

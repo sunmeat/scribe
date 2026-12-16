@@ -1,6 +1,6 @@
 # PDF
 
-Пакет `Sunmeat.Scribe.Pdf` використовує PDFsharp 6.2.4 (MIT) і працює з `ScribeDocument`.
+PDF включено до єдиного пакета `Sunmeat.Scribe` (внутрішня збірка модуля `Sunmeat.Scribe.Pdf`); він використовує PDFsharp 6.2.4 (MIT) і працює з `ScribeDocument`.
 
 ```csharp
 Scribe.Pdf()

@@ -45,9 +45,9 @@ dotnet add package Sunmeat.Scribe
 
 Scribe targets .NET **8, 9, 10, and 11**.
 
-Install additional format packages when needed.
+There is exactly one package to install, **Sunmeat.Scribe 1.0.0**. It includes PDF, Word, Excel, PowerPoint, HTML, Markdown, CSV/TSV, charts, barcodes, templates, certificates, invoices and reports. No optional add-on packages or extra references are required.
 
-[Compatibility](https://github.com/sunmeat/scribe/blob/main/docs/compatibility.md) · [Getting started](https://github.com/sunmeat/scribe/blob/main/docs/getting-started.md)
+[Compatibility](https://github.com/sunmeat/scribe/blob/main/docs/compatibility.md) · [Getting started](https://github.com/sunmeat/scribe/blob/main/docs/getting-started.md) · [Building, installing and publishing](https://github.com/sunmeat/scribe/blob/main/docs/publishing.md)
 
 ## Quick start
 
@@ -102,7 +102,7 @@ Only capabilities that are implemented and exercised by tests in this repository
 | HTML | Yes | No | Through model | Semantic, responsive, self-contained CSS/JS and SVG charts; interactive tables; dark/light theme switch. |
 | Markdown | Yes | Yes | Through model | CommonMark/GFM export and Markdig import. Raw HTML is not passed through on import. |
 | CSV / TSV | Yes | Yes | Through model | Streaming export/parser, RFC 4180 quoting, culture formatting, optional formula-injection protection. |
-| JSON | Invoice data only | No | No | `InvoiceBuilder.ToJson()` writes invoice data; there is no generic JSON document renderer. |
+| JSON | Yes, flat collections and invoice data | No | No | `Scribe.Export(objects, path)` writes flat tabular collections as JSON; `InvoiceBuilder.ToJson()` writes invoice data. A general `ScribeDocument` JSON renderer is not registered (`document.ToString(ScribeFormat.Json)` throws `ScribeUnsupportedException`). |
 
 OpenDocument (ODT/ODS/ODP), EPUB, RTF, OCR, PDF merge/split, preview rendering and external LibreOffice/Chromium engines are **not implemented in 1.0.0** and are not available as packages. See [the roadmap](https://github.com/sunmeat/scribe/blob/main/docs/architecture.md#roadmap).
 
@@ -485,32 +485,36 @@ There is no PDF→DOCX/XLSX, DOCX→XLSX, image-only conversion, OCR or external
 
 ## Document processing
 
-Implemented reading/processing: Excel XLSX → `ScribeWorkbook` and typed rows; Word DOCX → rich text/table document model and passive text extraction; Markdown → Scribe document; CSV/TSV streaming parser and typed import; invoice data JSON/XLSX/CSV export; ZIP package pre-validation and macro detection. Not implemented: general document inspection API, PDF text extraction API (PdfPig is currently a test dependency; PDF extraction is not exposed as a Scribe API), image extraction, PDF manipulation, document preview rendering = `Scribe.RenderAsync` is not in 1.0.0.
+Implemented reading/processing: Excel XLSX → `ScribeWorkbook` and typed rows; Word DOCX → rich text/table document model and passive text extraction; Markdown → Scribe document; CSV/TSV streaming parser and typed import; flat tabular collections and invoice data exported as JSON, XLSX or CSV; ZIP package pre-validation and macro detection. Not implemented: general document inspection API, PDF text extraction API (PdfPig is currently a test dependency; PDF extraction is not exposed as a Scribe API), image extraction, PDF manipulation, document preview rendering = `Scribe.RenderAsync` is not in 1.0.0.
 
 [Architecture and roadmap](https://github.com/sunmeat/scribe/blob/main/docs/architecture.md)
 
 ## Available packages
 
-| Package | Status | Purpose |
-| --- | --- | --- |
-| `Sunmeat.Scribe` | 1.0.0, prepared | Main fluent facade and convenience package referencing all implemented renderers. |
-| `Sunmeat.Scribe.Core` | 1.0.0, prepared | Models, builders, themes, diagnostics, exporter registry and guards. |
-| `Sunmeat.Scribe.Pdf` | 1.0.0, prepared | PDF renderer with embedded DejaVu fonts. |
-| `Sunmeat.Scribe.Word` | 1.0.0, prepared | DOCX renderer, editor, reader and text extractor. |
-| `Sunmeat.Scribe.Excel` | 1.0.0, prepared | XLSX renderer and reader/importer. |
-| `Sunmeat.Scribe.PowerPoint` | 1.0.0, prepared | PPTX renderer. |
-| `Sunmeat.Scribe.Html` | 1.0.0, prepared | Self-contained HTML reports. |
-| `Sunmeat.Scribe.Markdown` | 1.0.0, prepared | Markdown export and import. |
-| `Sunmeat.Scribe.Csv` | 1.0.0, prepared | CSV/TSV export, import and streaming. |
-| `Sunmeat.Scribe.Charts` | 1.0.0, prepared | SVG/PNG chart engine. |
-| `Sunmeat.Scribe.Barcodes` | 1.0.0, prepared | QR and linear barcodes. |
-| `Sunmeat.Scribe.Templates` | 1.0.0, prepared | Safe DOCX templates and batch generation. |
+**One package contains all 1.0.0 functionality:** `Sunmeat.Scribe.1.0.0.nupkg` (plus `Sunmeat.Scribe.1.0.0.snupkg` for SourceLink symbols). No other Scribe package exists or is required.
 
-No empty packages are published. `Sunmeat.Scribe.All`, `Sunmeat.Scribe.OpenDocument`, `Sunmeat.Scribe.Epub`, `Sunmeat.Scribe.Rtf`, `Sunmeat.Scribe.Rendering`, `Sunmeat.Scribe.Conversion.LibreOffice`, `Sunmeat.Scribe.Conversion.Chromium`, `Sunmeat.Scribe.Ocr`, `Sunmeat.Scribe.AspNetCore`, `Sunmeat.Scribe.Extensions.DependencyInjection` and `Sunmeat.Scribe.Cli` are **not part of 1.0.0**.
+The modular source projects remain separate for maintainability, but their assemblies ship inside that one package under `lib/net8.0`, `lib/net9.0`, `lib/net10.0` and `lib/net11.0`. Each TFM folder contains the module assemblies, their XML documentation, and the main `Sunmeat.Scribe.dll`; the package also contains README files, LICENSE, THIRD-PARTY-NOTICES, the logo and the DejaVu license notice. Internal module assemblies are **not** separate NuGet packages and do not appear as package dependencies.
+
+| Module assembly (inside the single package) | Purpose |
+| --- | --- |
+| `Sunmeat.Scribe` | Fluent facade, `Scribe.*` entry points, conversion helpers. |
+| `Sunmeat.Scribe.Core` | Models, builders, themes, diagnostics, exporter registry and guards. |
+| `Sunmeat.Scribe.Pdf` | PDF renderer with embedded DejaVu fonts. |
+| `Sunmeat.Scribe.Word` | DOCX renderer, editor, reader and text extractor. |
+| `Sunmeat.Scribe.Excel` | XLSX renderer and reader/importer. |
+| `Sunmeat.Scribe.PowerPoint` | PPTX renderer. |
+| `Sunmeat.Scribe.Html` | Self-contained HTML reports. |
+| `Sunmeat.Scribe.Markdown` | Markdown export and import. |
+| `Sunmeat.Scribe.Csv` | CSV/TSV export, import and streaming. |
+| `Sunmeat.Scribe.Charts` | SVG/PNG chart engine. |
+| `Sunmeat.Scribe.Barcodes` | QR and linear barcodes. |
+| `Sunmeat.Scribe.Templates` | Safe DOCX templates and batch generation. |
+
+No other Scribe NuGet packages (format add-ons, an "All" metapackage, CLI, DI or ASP.NET Core helpers, OCR, or external-engine adapters) are part of 1.0.0.
 
 ## ASP.NET Core integration
 
-No `Sunmeat.Scribe.AspNetCore` package is shipped in 1.0.0. You can return a generated document from an endpoint using the standard `Results.File` without a Scribe-specific dependency:
+No dedicated ASP.NET Core adapter package is shipped; use the single `Sunmeat.Scribe` package and return a generated document from an endpoint using the standard `Results.File`:
 
 ```csharp
 app.MapGet("/reports/students", (IStudentReportService reports) =>

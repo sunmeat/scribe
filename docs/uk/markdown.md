@@ -1,6 +1,6 @@
 # Markdown
 
-`Sunmeat.Scribe.Markdown` експортує документи Scribe в Markdown і імпортує Markdown у модель Scribe через Markdig 1.6.0 (BSD-2-Clause).
+Підтримку Markdown включено до єдиного пакета `Sunmeat.Scribe` (внутрішня збірка модуля `Sunmeat.Scribe.Markdown`). Вона експортує документи Scribe в Markdown і імпортує Markdown у модель Scribe через Markdig 1.6.0 (BSD-2-Clause).
 
 ```csharp
 Scribe.Markdown()

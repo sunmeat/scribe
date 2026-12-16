@@ -58,7 +58,8 @@ jobs:
                   counts['pptx'] += 1
               elif path.suffix == '.html':
                   text = path.read_text(encoding='utf-8')
-                  assert '<!doctype html>' in text.lower() and '<script' in text, path
+                  is_standalone_preview = path.name in {'chart-gallery.html', 'theme-gallery.html'}
+                  assert '<!doctype html>' in text.lower() and ('<script' in text or is_standalone_preview), path
                   counts['html'] += 1
               elif path.suffix == '.md':
                   assert path.read_text(encoding='utf-8').strip(), path

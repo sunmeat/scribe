@@ -46,10 +46,9 @@ dotnet add package Sunmeat.Scribe
 
 Scribe підтримує .NET **8, 9, 10 та 11**.
 
-За потреби встановіть додаткові пакети
-для відповідних форматів документів.
+Існує рівно один пакет для встановлення — **Sunmeat.Scribe 1.0.0**. Він містить PDF, Word, Excel, PowerPoint, HTML, Markdown, CSV/TSV, діаграми, штрихкоди, шаблони, сертифікати, рахунки та звіти. Додаткові пакети форматів чи інші посилання не потрібні.
 
-[Сумісність](https://github.com/sunmeat/scribe/blob/main/docs/uk/compatibility.md) · [Початок роботи](https://github.com/sunmeat/scribe/blob/main/docs/uk/getting-started.md)
+[Сумісність](https://github.com/sunmeat/scribe/blob/main/docs/uk/compatibility.md) · [Початок роботи](https://github.com/sunmeat/scribe/blob/main/docs/uk/getting-started.md) · [Збірка, встановлення й публікація](https://github.com/sunmeat/scribe/blob/main/docs/uk/publishing.md)
 
 ## Швидкий старт
 
@@ -104,7 +103,7 @@ Scribe.Presentation()
 | HTML | Так | Ні | Через модель | Семантична, адаптивна, автономна розмітка з CSS/JS і SVG-діаграмами; інтерактивні таблиці; перемикання світлої/темної теми. |
 | Markdown | Так | Так | Через модель | Експорт CommonMark/GFM і імпорт Markdig. Raw HTML під час імпорту не пропускається. |
 | CSV / TSV | Так | Так | Через модель | Потоковий експорт і парсер, лапки за RFC 4180, культурне форматування, опційний захист від формул. |
-| JSON | Лише дані рахунків | Ні | Ні | `InvoiceBuilder.ToJson()` записує дані рахунку; загального JSON-рендерера документів немає. |
+| JSON | Так, пласкі колекції та дані рахунків | Ні | Ні | `Scribe.Export(objects, path)` записує пласкі табличні колекції в JSON; `InvoiceBuilder.ToJson()` записує дані рахунку. Загальний JSON-рендерер `ScribeDocument` не зареєстровано (`document.ToString(ScribeFormat.Json)` кидає `ScribeUnsupportedException`). |
 
 OpenDocument (ODT/ODS/ODP), EPUB, RTF, OCR, PDF merge/split, рендеринг попереднього перегляду та зовнішні рушії LibreOffice/Chromium **не реалізовано у 1.0.0** і вони не доступні як пакети. Див. [дорожню карту](https://github.com/sunmeat/scribe/blob/main/docs/uk/architecture.md#roadmap).
 
@@ -487,32 +486,36 @@ bool supported = Scribe.CanConvert(ScribeFormat.Docx, ScribeFormat.Pdf);
 
 ## Обробка документів
 
-Реалізовано читання/обробку: Excel XLSX → `ScribeWorkbook` і типізовані рядки; Word DOCX → модель документа з форматованим текстом/таблицями й пасивне вилучення тексту; Markdown → документ Scribe; потоковий парсер CSV/TSV і типізований імпорт; експорт даних рахунку в JSON/XLSX/CSV; попередня перевірка ZIP-пакетів і виявлення макросів. Не реалізовано: загальний API інспекції документів, API вилучення тексту PDF (PdfPig нині є лише тестовою залежністю; вилучення PDF не надається як API Scribe), вилучення зображень, маніпуляції PDF, рендеринг попереднього перегляду = `Scribe.RenderAsync` немає у 1.0.0.
+Реалізовано читання/обробку: Excel XLSX → `ScribeWorkbook` і типізовані рядки; Word DOCX → модель документа з форматованим текстом/таблицями й пасивне вилучення тексту; Markdown → документ Scribe; потоковий парсер CSV/TSV і типізований імпорт; експорт пласких табличних колекцій і даних рахунку в JSON, XLSX або CSV; попередня перевірка ZIP-пакетів і виявлення макросів. Не реалізовано: загальний API інспекції документів, API вилучення тексту PDF (PdfPig нині є лише тестовою залежністю; вилучення PDF не надається як API Scribe), вилучення зображень, маніпуляції PDF, рендеринг попереднього перегляду = `Scribe.RenderAsync` немає у 1.0.0.
 
 [Архітектура й дорожня карта](https://github.com/sunmeat/scribe/blob/main/docs/uk/architecture.md)
 
 ## Доступні пакети
 
-| Пакет | Статус | Призначення |
-| --- | --- | --- |
-| `Sunmeat.Scribe` | 1.0.0, підготовлено | Головний fluent-фасад і зручний пакет, що посилається на всі реалізовані рендерери. |
-| `Sunmeat.Scribe.Core` | 1.0.0, підготовлено | Моделі, будівельники, теми, діагностика, реєстр експортерів і захисні механізми. |
-| `Sunmeat.Scribe.Pdf` | 1.0.0, підготовлено | PDF-рендерер із вбудованими шрифтами DejaVu. |
-| `Sunmeat.Scribe.Word` | 1.0.0, підготовлено | DOCX-рендерер, редактор, читач і вилучення тексту. |
-| `Sunmeat.Scribe.Excel` | 1.0.0, підготовлено | XLSX-рендерер і читач/імпортер. |
-| `Sunmeat.Scribe.PowerPoint` | 1.0.0, підготовлено | PPTX-рендерер. |
-| `Sunmeat.Scribe.Html` | 1.0.0, підготовлено | Автономні HTML-звіти. |
-| `Sunmeat.Scribe.Markdown` | 1.0.0, підготовлено | Експорт та імпорт Markdown. |
-| `Sunmeat.Scribe.Csv` | 1.0.0, підготовлено | Експорт, імпорт і потокова обробка CSV/TSV. |
-| `Sunmeat.Scribe.Charts` | 1.0.0, підготовлено | Рушій діаграм SVG/PNG. |
-| `Sunmeat.Scribe.Barcodes` | 1.0.0, підготовлено | QR-коди й лінійні штрихкоди. |
-| `Sunmeat.Scribe.Templates` | 1.0.0, підготовлено | Безпечні DOCX-шаблони й пакетна генерація. |
+**Один пакет містить усю функціональність 1.0.0:** `Sunmeat.Scribe.1.0.0.nupkg` (і `Sunmeat.Scribe.1.0.0.snupkg` із символами SourceLink). Інших пакетів Scribe немає й вони не потрібні.
 
-Порожні пакети не публікуються. `Sunmeat.Scribe.All`, `Sunmeat.Scribe.OpenDocument`, `Sunmeat.Scribe.Epub`, `Sunmeat.Scribe.Rtf`, `Sunmeat.Scribe.Rendering`, `Sunmeat.Scribe.Conversion.LibreOffice`, `Sunmeat.Scribe.Conversion.Chromium`, `Sunmeat.Scribe.Ocr`, `Sunmeat.Scribe.AspNetCore`, `Sunmeat.Scribe.Extensions.DependencyInjection` і `Sunmeat.Scribe.Cli` **не входять до 1.0.0**.
+Модульні вихідні проєкти залишаються окремими для зручності супроводу, але їхні збірки постачаються всередині цього пакета в `lib/net8.0`, `lib/net9.0`, `lib/net10.0` і `lib/net11.0`. Кожна тека TFM містить збірки модулів, їхню XML-документацію та головну `Sunmeat.Scribe.dll`; пакет також містить README, LICENSE, THIRD-PARTY-NOTICES, логотип і повідомлення про ліцензію DejaVu. Внутрішні збірки модулів **не є** окремими NuGet-пакетами й не згадуються як залежності пакета.
+
+| Збірка модуля (всередині єдиного пакета) | Призначення |
+| --- | --- |
+| `Sunmeat.Scribe` | Fluent-фасад, точки входу `Scribe.*`, хелпери конвертації. |
+| `Sunmeat.Scribe.Core` | Моделі, будівельники, теми, діагностика, реєстр експортерів і захисні механізми. |
+| `Sunmeat.Scribe.Pdf` | PDF-рендерер із вбудованими шрифтами DejaVu. |
+| `Sunmeat.Scribe.Word` | DOCX-рендерер, редактор, читач і вилучення тексту. |
+| `Sunmeat.Scribe.Excel` | XLSX-рендерер і читач/імпортер. |
+| `Sunmeat.Scribe.PowerPoint` | PPTX-рендерер. |
+| `Sunmeat.Scribe.Html` | Автономні HTML-звіти. |
+| `Sunmeat.Scribe.Markdown` | Експорт та імпорт Markdown. |
+| `Sunmeat.Scribe.Csv` | Експорт, імпорт і потокова обробка CSV/TSV. |
+| `Sunmeat.Scribe.Charts` | Рушій діаграм SVG/PNG. |
+| `Sunmeat.Scribe.Barcodes` | QR-коди й лінійні штрихкоди. |
+| `Sunmeat.Scribe.Templates` | Безпечні DOCX-шаблони й пакетна генерація. |
+
+Інших NuGet-пакетів Scribe (додаткові пакети форматів, метапакет "All", CLI, DI чи ASP.NET Core-хелпери, OCR або адаптери зовнішніх рушіїв) у 1.0.0 немає.
 
 ## Інтеграція з ASP.NET Core
 
-Пакет `Sunmeat.Scribe.AspNetCore` не входить до 1.0.0. Ви можете повертати згенерований документ із кінцевої точки через стандартний `Results.File` без залежності від Scribe:
+Окремого пакета-адаптера ASP.NET Core немає; використовуйте єдиний пакет `Sunmeat.Scribe` і повертайте згенерований документ із кінцевої точки через стандартний `Results.File`:
 
 ```csharp
 app.MapGet("/reports/students", (IStudentReportService reports) =>

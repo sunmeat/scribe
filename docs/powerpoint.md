@@ -1,6 +1,6 @@
 # PowerPoint presentations
 
-`Sunmeat.Scribe.PowerPoint` generates PPTX with Open XML SDK. Presentation content remains editable: text boxes, native DrawingML tables and picture shapes are written, not whole-slide images.
+PPTX support is included in the single `Sunmeat.Scribe` package (internal module assembly `Sunmeat.Scribe.PowerPoint`). It generates PPTX with Open XML SDK. Presentation content remains editable: text boxes, native DrawingML tables and picture shapes are written, not whole-slide images.
 
 ```csharp
 Scribe.Presentation()

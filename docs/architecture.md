@@ -10,6 +10,18 @@
 6. **Cross-cutting modules**: Charts (SVG geometry model -> SVG writer / SkiaSharp PNG painter), Barcodes (ZXing.Net BitMatrix -> SVG/PNG), Templates (DOCX editor + safe placeholder engine).
 7. **Entry facade**: `Scribe` in the main package, plus `Scribe.Create(options => ...)` for default theme/culture and custom renderer registration.
 
+## Single package distribution
+
+The module projects above remain separate at compile time, but **only `Sunmeat.Scribe` is packable**. `Directory.Build.props` sets `IsPackable=false` by default and the facade project opts in. Its project references compile the module DLLs; a pack target adds those DLLs, their XML documentation and their PDBs to `lib/<tfm>/`. The facade's project references use `PrivateAssets="all"` so internal modules never appear as nuspec dependencies. The public package therefore:
+
+- has exactly one package ID, `Sunmeat.Scribe`, version `1.0.0`;
+- contains all 12 module assemblies and 12 XML documentation files under each of `net8.0`, `net9.0`, `net10.0`, `net11.0`;
+- declares only external NuGet dependencies (Open XML SDK, Markdig, PDFsharp, SkiaSharp, SkiaSharp Linux native assets, System.Security.Cryptography.Pkcs, ZXing.Net);
+- embeds the DejaVu fonts in the PDF module assembly and packs the font license under `licenses/LICENSE_DEJAVU`;
+- carries SourceLink data for every module PDB in `Sunmeat.Scribe.1.0.0.snupkg`.
+
+No `Sunmeat.Scribe.*` module is a NuGet dependency or a separately published package. Assembly names are an implementation detail; consumers reference only `Sunmeat.Scribe`.
+
 ## Rendering flow
 
 `Builder.Build()` → validated `ScribeDocument` → `ScribeExporter.Save/Export` → registry lookup → renderer returns `ScribeRenderResult` with warnings and page count where known. File output goes to a temporary sibling file and is moved atomically on success.

@@ -9,16 +9,19 @@ Sunmeat.Scribe is licensed under the MIT License. That license does not replace 
 | PDFsharp | 6.2.4 | MIT | Sunmeat.Scribe.Pdf | PDF creation. **Pinned deliberately.** PDFsharp 6.5.1 declares `AGPL-3.0-only` and depends on the commercial `empira.License` component; it is not used. |
 | System.Security.Cryptography.Pkcs | 8.0.2 | MIT | Sunmeat.Scribe.Pdf (override) | Direct override of the vulnerable transitive `8.0.1` dependency of PDFsharp 6.2.4. |
 | DocumentFormat.OpenXml | 3.5.1 | MIT | Word, Excel, PowerPoint | Open XML SDK for OOXML creation and reading. |
+| DocumentFormat.OpenXml.Framework | 3.5.1 | MIT | Word, Excel, PowerPoint (transitive) | Shared Open XML SDK framework/runtime assembly. |
 | Markdig | 1.6.0 | BSD-2-Clause | Sunmeat.Scribe.Markdown | CommonMark/GFM parsing for Markdown import. |
 | SkiaSharp | 3.119.2 | MIT | Charts, Barcodes, renderers | PNG rasterization of charts and conversion of non-PDF image formats. Includes native Skia binaries; their bundled third-party licenses remain in force. |
 | SkiaSharp.NativeAssets.Linux.NoDependencies | 3.119.2 | MIT | Sunmeat.Scribe.Charts (runtime asset) | Native Skia binary for Linux without a system fontconfig dependency. |
+| SkiaSharp.NativeAssets.Win32 | 3.119.2 | MIT | Charts/Barcodes native assets (transitive) | Native Skia binary for Windows. |
+| SkiaSharp.NativeAssets.macOS | 3.119.2 | MIT | Charts/Barcodes native assets (transitive) | Native Skia binary for macOS. |
 | ZXing.Net | 0.16.11 | Apache-2.0 | Sunmeat.Scribe.Barcodes | QR code and linear barcode encoding. |
 
 ## Bundled assets
 
 | Asset | License | Location | Notes |
 | --- | --- | --- | --- |
-| DejaVu Sans, DejaVu Sans Bold, Oblique, BoldOblique, Mono, DejaVu Serif, Serif Bold | Bitstream Vera Fonts License + Arev fonts license (permissive, GPL-compatible) | `assets/fonts/` and embedded resources of `Sunmeat.Scribe.Pdf` | The original `LICENSE_DEJAVU` notice is kept in `assets/fonts/` and packed into `Sunmeat.Scribe.Pdf` under `licenses/DejaVu-LICENSE.txt`. Fonts were obtained from the DejaVu fonts distributed with Matplotlib. No proprietary fonts are embedded. |
+| DejaVu Sans, DejaVu Sans Bold, Oblique, BoldOblique, Mono, DejaVu Serif, Serif Bold | Bitstream Vera Fonts License + Arev fonts license (permissive, GPL-compatible) | `assets/fonts/` and embedded resources of the `Sunmeat.Scribe.Pdf` module assembly | The original `LICENSE_DEJAVU` notice is kept in `assets/fonts/` and packed into the single `Sunmeat.Scribe` package under `licenses/LICENSE_DEJAVU`. Fonts were obtained from the DejaVu fonts distributed with Matplotlib. No proprietary fonts are embedded. |
 
 ## Test and build dependencies (not part of runtime packages)
 

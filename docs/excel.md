@@ -1,6 +1,6 @@
 # Excel spreadsheets
 
-`Sunmeat.Scribe.Excel` generates and reads XLSX using the Open XML SDK. Old binary `.xls` and macros are not supported.
+XLSX support is included in the single `Sunmeat.Scribe` package (internal module assembly `Sunmeat.Scribe.Excel`). It generates and reads XLSX using the Open XML SDK. Old binary `.xls` and macros are not supported.
 
 ## Building
 

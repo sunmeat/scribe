@@ -4,7 +4,7 @@
 dotnet add package Sunmeat.Scribe --version 1.0.0
 ```
 
-До публікації зберіть пакети локально (`dotnet pack -c Release -o artifacts`) і додайте теку `artifacts` як локальне джерело NuGet.
+До публікації зберіть пакет локально (`dotnet pack src/Sunmeat.Scribe/Sunmeat.Scribe.csproj -c Release --include-symbols -o artifacts`) і додайте теку `artifacts` як локальне джерело NuGet. Це створює лише `Sunmeat.Scribe.1.0.0.nupkg` і `Sunmeat.Scribe.1.0.0.snupkg`.
 
 ```csharp
 using Sunmeat.Scribe;
@@ -15,7 +15,19 @@ Scribe.Excel().Sheet("Users").Table(users).AutoFit().Save("users.xlsx");
 Scribe.Presentation().Slide(slide => slide.Title("Introduction").Paragraph("Welcome.")).Save("intro.pptx");
 ```
 
-Головний пакет `Sunmeat.Scribe` посилається на всі реалізовані рендерери й реєструє їх під час першого використання. Для мінімальної установки беріть `Sunmeat.Scribe.Core` і потрібний пакет формату: `.Pdf`, `.Word` (+`.Templates`), `.Excel`, `.PowerPoint`, `.Csv`, `.Charts`.
+Єдиний пакет `Sunmeat.Scribe` містить усі реалізовані рендерери, рушії діаграм і штрихкодів, шаблони та ядро моделі. Рендерери реєструються під час першого використання. Збірки модулів окремо не встановлюються.
+
+## Вміст пакета
+
+Додаткових пакетів Scribe **немає**. Одне посилання надає всі формати й хелпери:
+
+| Потреба | Що надає |
+| --- | --- |
+| PDF, DOCX, XLSX, PPTX | збірки модулів усередині `Sunmeat.Scribe` |
+| HTML, Markdown, CSV/TSV | збірки модулів усередині `Sunmeat.Scribe` |
+| Діаграми, QR/штрихкоди, шаблони, сертифікати, рахунки, звіти | збірки модулів усередині `Sunmeat.Scribe` |
+
+Модульні проєкти залишаються окремими у вихідному коді (`src/Sunmeat.Scribe.Core`, `src/Sunmeat.Scribe.Pdf` тощо), але **не** пакуються й не публікуються як NuGet-пакети. Вони є проектними залежностями єдиного пакета під час збірки.
 
 ## Політики експорту
 

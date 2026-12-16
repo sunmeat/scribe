@@ -1,6 +1,6 @@
 # CSV and TSV
 
-`Sunmeat.Scribe.Csv` implements typed and document table export plus streaming parsing with no third-party CSV dependency.
+CSV/TSV support is included in the single `Sunmeat.Scribe` package (internal module assembly `Sunmeat.Scribe.Csv`). It implements typed and document table export plus streaming parsing with no third-party CSV dependency.
 
 ```csharp
 Scribe.Export(users, "users.csv");

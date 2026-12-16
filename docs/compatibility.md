@@ -1,15 +1,15 @@
 # Compatibility
 
-Sunmeat.Scribe 1.0.0 targets `net8.0`, `net9.0`, `net10.0` and `net11.0`. The solution builds all four target frameworks. The xUnit test project runs on .NET 10 in this repository environment, which has the .NET 10 and .NET 11 runtimes installed. The .NET 8 and .NET 9 reference packs were restored for compilation, but runtime tests on those runtimes were **not** executed here.
+Sunmeat.Scribe 1.0.0 targets `net8.0`, `net9.0`, `net10.0` and `net11.0`. The solution builds all four target frameworks, and the multi-target xUnit project executes the same test suite on each of them (136 tests per full run: 34 tests × 4 TFMs).
 
 ## Verified environment for this release snapshot
 
 - OS: Windows 11 (10.0.26300), x64.
 - SDK: .NET SDK 11.0.101.
-- Runtimes with executed tests: .NET 10.0.16 (the test project targets `net10.0`).
+- Runtimes with executed tests: .NET 8.0.34 (user-local runtime), 9.0.11, 10.0.16 and 11.0.1. The net8 assembly was executed with the user-local SDK/runtime because the machine-wide installation did not include .NET 8; .NET 9/10/11 used the global SDK 11.0.101. Each framework passed all 34 tests.
 - Formats exercised by tests: PDF, DOCX, XLSX, PPTX, HTML, Markdown, CSV, TSV, SVG, PNG, QR, Code 128 and EAN-13.
 
-Linux, macOS, Docker, ASP.NET Core hosting, MAUI, Blazor WebAssembly, Native AOT and trimmed publishing were not executed on this machine. The libraries are managed .NET code with SkiaSharp native assets; no claim of runtime verification on those platforms is made. PDFsharp, Open XML SDK, Markdig and ZXing.Net are cross-platform managed libraries; native SkiaSharp assets are supplied for common platforms.
+Linux, macOS, Docker, ASP.NET Core hosting, MAUI, Blazor WebAssembly, Native AOT and trimmed publishing were not executed on this Windows machine. Cross-platform verification is performed by the GitHub Actions CI matrix on `ubuntu-latest`, `windows-latest` and `macos-latest`; see the run linked from [RELEASE_READINESS.md](https://github.com/sunmeat/scribe/blob/main/RELEASE_READINESS.md). PDFsharp, Open XML SDK, Markdig and ZXing.Net are cross-platform managed libraries; native SkiaSharp assets are supplied for Linux, Windows and macOS.
 
 ## Format capability table
 
@@ -23,7 +23,8 @@ Linux, macOS, Docker, ASP.NET Core hosting, MAUI, Blazor WebAssembly, Native AOT
 | Markdown | Yes | Yes | Through document model | CommonMark/GFM subset export; Markdig import; raw HTML stripped on import. |
 | CSV / TSV | Yes | Yes | Through table model | Streaming export/parser. |
 | SVG / PNG | Charts and barcodes | Not applicable | Not applicable | `ScribeCharts.RenderSvg/RenderPng`, `ScribeBarcodes.GenerateQr/GenerateBarcode`. |
-| OpenDocument, EPUB, RTF, JSON documents | No | No | No | Planned / not shipped, except invoice JSON data export. |
+| JSON (flat collections and invoice data) | Yes | No | No | `Scribe.Export(objects, path)` serializes flat tabular collections; `InvoiceBuilder.ToJson()` serializes invoices. No general `ScribeDocument` JSON renderer is registered. |
+| OpenDocument, EPUB, RTF | No | No | No | Planned for future versions; not shipped. |
 
 ## Independent validation performed
 

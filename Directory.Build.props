@@ -25,6 +25,8 @@
     <NoWarn>$(NoWarn);CS1591;CA2255</NoWarn>
     <EnablePackageValidation>true</EnablePackageValidation>
     <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
+    <!-- Exactly one deliverable: Sunmeat.Scribe. Module projects remain internal build dependencies. -->
+    <IsPackable>false</IsPackable>
   </PropertyGroup>
   <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sunmeat.Scribe.Cli'">
     <PackAsTool>true</PackAsTool>

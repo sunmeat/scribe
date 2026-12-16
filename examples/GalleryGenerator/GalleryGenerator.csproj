@@ -7,5 +7,16 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Sunmeat.Scribe\Sunmeat.Scribe.csproj" />
+    <ProjectReference Include="..\..\src\Sunmeat.Scribe.Core\Sunmeat.Scribe.Core.csproj" />
+    <ProjectReference Include="..\..\src\Sunmeat.Scribe.Pdf\Sunmeat.Scribe.Pdf.csproj" />
+    <ProjectReference Include="..\..\src\Sunmeat.Scribe.Word\Sunmeat.Scribe.Word.csproj" />
+    <ProjectReference Include="..\..\src\Sunmeat.Scribe.Excel\Sunmeat.Scribe.Excel.csproj" />
+    <ProjectReference Include="..\..\src\Sunmeat.Scribe.PowerPoint\Sunmeat.Scribe.PowerPoint.csproj" />
+    <ProjectReference Include="..\..\src\Sunmeat.Scribe.Html\Sunmeat.Scribe.Html.csproj" />
+    <ProjectReference Include="..\..\src\Sunmeat.Scribe.Markdown\Sunmeat.Scribe.Markdown.csproj" />
+    <ProjectReference Include="..\..\src\Sunmeat.Scribe.Csv\Sunmeat.Scribe.Csv.csproj" />
+    <ProjectReference Include="..\..\src\Sunmeat.Scribe.Charts\Sunmeat.Scribe.Charts.csproj" />
+    <ProjectReference Include="..\..\src\Sunmeat.Scribe.Barcodes\Sunmeat.Scribe.Barcodes.csproj" />
+    <ProjectReference Include="..\..\src\Sunmeat.Scribe.Templates\Sunmeat.Scribe.Templates.csproj" />
   </ItemGroup>
 </Project>

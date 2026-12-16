@@ -1,8 +1,9 @@
-name: Publish packages (manual approval required)
+name: Publish Sunmeat.Scribe 1.0.0 (manual approval required)
 
 # Publishing is never automatic. Run this workflow manually from the Actions tab,
 # after a maintainer approves the protected `nuget` environment and the NUGET_API_KEY
-# secret is configured on that environment. The workflow itself is not proof of a release.
+# secret is configured on that environment. It publishes exactly one package and its
+# matching symbol package. It must not be dispatched without explicit release approval.
 on:
   workflow_dispatch:
     inputs:
@@ -24,15 +25,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 11.0.x
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
       - run: dotnet restore Sunmeat.Scribe.sln
       - run: dotnet build Sunmeat.Scribe.sln -c Release --no-restore
       - run: dotnet test tests/Sunmeat.Scribe.Tests/Sunmeat.Scribe.Tests.csproj -c Release --no-build
-      - run: dotnet pack Sunmeat.Scribe.sln -c Release --no-build --include-symbols --output artifacts
+      - run: dotnet pack src/Sunmeat.Scribe/Sunmeat.Scribe.csproj -c Release --no-build --include-symbols --output artifacts
       - name: Validate packages before publication
         run: bash scripts/check-package.sh artifacts
       - name: Validate README before publication
         run: bash scripts/check-readme.sh
+      - name: Isolated consumer verification
+        run: bash scripts/test-consumer.sh artifacts
       - name: Push to NuGet.org (trusted publishing recommended)
         # Recommended: configure NuGet.org Trusted Publishing for this repository,
         # this workflow file and the `nuget` environment; then no long-lived API key is needed.
@@ -42,4 +49,5 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${NUGET_API_KEY:-}" ]; then echo "NUGET_API_KEY is not configured"; exit 1; fi
-          dotnet nuget push artifacts/*.nupkg --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          dotnet nuget push artifacts/Sunmeat.Scribe.1.0.0.nupkg --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          dotnet nuget push artifacts/Sunmeat.Scribe.1.0.0.snupkg --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

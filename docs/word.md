@@ -1,6 +1,6 @@
 # Word documents
 
-`Sunmeat.Scribe.Word` creates and edits DOCX using the Open XML SDK (`DocumentFormat.OpenXml` 3.5.1, MIT). Microsoft Word is not required to generate files.
+DOCX support is included in the single `Sunmeat.Scribe` package (internal module assembly `Sunmeat.Scribe.Word`). It creates and edits DOCX using the Open XML SDK (`DocumentFormat.OpenXml` 3.5.1, MIT). Microsoft Word is not required to generate files.
 
 ## Generation
 
@@ -42,7 +42,7 @@ editor.SaveAs("result.docx");
 - `ToBytes()` clones the edited package after saving the document part.
 - Macro-enabled packages (`vbaProject.bin`) are rejected for editing. Unknown parts not touched during editing are preserved by the package.
 
-Batch templates are in `Sunmeat.Scribe.Templates`: see [templates.md](templates.md).
+Batch templates are rendered by the internal `Sunmeat.Scribe.Templates` module assembly included in the same `Sunmeat.Scribe` package: see [templates.md](templates.md).
 
 ## Reading and extraction
 

@@ -3,6 +3,46 @@
     <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="all" />
     <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/" Visible="false" />
     <None Include="$(MSBuildThisFileDirectory)README.uk.md" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)CHANGELOG.md" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)LICENSE" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" Visible="false" />
     <None Include="$(MSBuildThisFileDirectory)docs/scribe.png" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)assets/fonts/LICENSE_DEJAVU" Pack="true" PackagePath="licenses/" Visible="false" />
   </ItemGroup>
+
+  <!--
+    Sunmeat.Scribe ships its internal modules as plain assemblies inside one package.
+    There are no project-to-package dependencies in the nuspec: only external dependencies.
+  -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sunmeat.Scribe'">
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);ScribeIncludeInternalBuildOutput</TargetsForTfmSpecificBuildOutput>
+    <TargetsForTfmSpecificDebugSymbolsInPackage>$(TargetsForTfmSpecificDebugSymbolsInPackage);ScribeIncludeInternalSymbols</TargetsForTfmSpecificDebugSymbolsInPackage>
+  </PropertyGroup>
+
+  <Target Name="ScribeIncludeInternalBuildOutput" DependsOnTargets="ResolveProjectReferences">
+    <ItemGroup>
+      <_ScribeInternalReference Include="@(_ResolvedProjectReferencePaths)" />
+      <BuildOutputInPackage Include="@(_ScribeInternalReference)">
+        <TargetPath>%(Filename)%(Extension)</TargetPath>
+        <FinalOutputPath>%(_ScribeInternalReference.FullPath)</FinalOutputPath>
+      </BuildOutputInPackage>
+      <_ScribeInternalDocumentation Include="@(_ScribeInternalReference->'%(RootDir)%(Directory)%(Filename).xml')" />
+      <BuildOutputInPackage Include="@(_ScribeInternalDocumentation)">
+        <TargetPath>%(_ScribeInternalDocumentation.Filename)%(_ScribeInternalDocumentation.Extension)</TargetPath>
+        <FinalOutputPath>%(_ScribeInternalDocumentation.FullPath)</FinalOutputPath>
+      </BuildOutputInPackage>
+    </ItemGroup>
+  </Target>
+
+  <Target Name="ScribeIncludeInternalSymbols" DependsOnTargets="ResolveProjectReferences">
+    <ItemGroup>
+      <_ScribeInternalPdb Include="@(_ResolvedProjectReferencePaths->'%(RootDir)%(Directory)%(Filename).pdb')" />
+      <TfmSpecificDebugSymbolsFile Include="@(_ScribeInternalPdb)">
+        <TargetPath>%(_ScribeInternalPdb.Filename)%(_ScribeInternalPdb.Extension)</TargetPath>
+        <FinalOutputPath>%(_ScribeInternalPdb.FullPath)</FinalOutputPath>
+        <TargetFramework>$(TargetFramework)</TargetFramework>
+      </TfmSpecificDebugSymbolsFile>
+    </ItemGroup>
+  </Target>
+
 </Project>

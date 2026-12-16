@@ -4,10 +4,12 @@ All notable changes to Sunmeat.Scribe are documented here. Versions follow Seman
 
 ## [1.0.0] - 2026-12-16
 
-Initial release, prepared in source and packaged as local NuGet artifacts.
+Initial release. Distribution is a single NuGet package, `Sunmeat.Scribe` 1.0.0, with a matching SourceLink symbol package. NuGet publication requires separate explicit approval.
 
 ### Added
 
+- Single `Sunmeat.Scribe` NuGet package (plus `Sunmeat.Scribe.1.0.0.snupkg`) containing all 12 module assemblies, their XML documentation and SourceLink PDBs for `net8.0`, `net9.0`, `net10.0` and `net11.0`. Internal module projects are not separately packable; the nuspec lists only external dependencies.
+- Release validation on all four target runtimes, cross-platform CI (Linux, Windows, macOS), package content inspection and an isolated consumer test that installs the single package from a local feed and exercises every shipped format.
 - Immutable universal document model, workbook model and presentation model with fluent builders.
 - Built-in themes: Default, Modern, Minimal, Corporate, Academic, Elegant, Classic, Nord, Dracula, Dark, Monochrome, Pastel, Newspaper, Botanical, Luxury, Technology, Colorful and Custom builder.
 - PDF renderer built on MIT-licensed PDFsharp 6.2.4 with embedded DejaVu Sans fonts, searchable text, headings, automatic pagination, repeated table headers, row splitting, images, rasterized charts, QR codes, barcodes, headers, footers, page numbers, bookmarks, internal links, table of contents, metrics, code blocks and explicit text watermarks.
@@ -29,7 +31,7 @@ Initial release, prepared in source and packaged as local NuGet artifacts.
 
 ### Known limitations
 
-- No OpenDocument, EPUB, RTF, OCR, PDF merge/split, document preview rendering, external LibreOffice/Chromium adapters, CLI, DI or ASP.NET Core packages are shipped in 1.0.0.
+- No OpenDocument, EPUB, RTF, OCR, PDF merge/split, document preview rendering, external LibreOffice/Chromium adapters, CLI, DI or dedicated ASP.NET Core integration package are shipped in 1.0.0.
 - Native editable spreadsheet/presentation charts, speaker notes, animations, audio/video, PDF encryption, digital signatures, tagged PDF and advanced accessibility conformance are not implemented.
 - PDF font embedding uses bundled DejaVu fonts; complex script shaping, bidi layout and CJK glyph coverage are not implemented.
 - DOCX→PDF and other conversions from Office formats are structural and report formatting losses; they are not pixel-faithful.

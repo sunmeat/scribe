@@ -4,20 +4,36 @@
     <RootNamespace>Sunmeat.Scribe</RootNamespace>
     <PackageId>Sunmeat.Scribe</PackageId>
     <Version>1.0.0</Version>
+    <IsPackable>true</IsPackable>
     <Description>Your data. Beautiful documents. Generate PDF reports, Word documents, Excel spreadsheets, PowerPoint presentations, interactive HTML reports, Markdown, CSV and TSV, charts, themes, certificates, invoices and data-bound Word templates from one fluent .NET API.</Description>
     <PackageTags>document;documents;pdf;docx;xlsx;pptx;word;excel;powerpoint;reporting;templates;html;markdown;csv;charts;dotnet;csharp</PackageTags>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Sunmeat.Scribe.Core\Sunmeat.Scribe.Core.csproj" />
-    <ProjectReference Include="..\Sunmeat.Scribe.Pdf\Sunmeat.Scribe.Pdf.csproj" />
-    <ProjectReference Include="..\Sunmeat.Scribe.Word\Sunmeat.Scribe.Word.csproj" />
-    <ProjectReference Include="..\Sunmeat.Scribe.Excel\Sunmeat.Scribe.Excel.csproj" />
-    <ProjectReference Include="..\Sunmeat.Scribe.PowerPoint\Sunmeat.Scribe.PowerPoint.csproj" />
-    <ProjectReference Include="..\Sunmeat.Scribe.Html\Sunmeat.Scribe.Html.csproj" />
-    <ProjectReference Include="..\Sunmeat.Scribe.Markdown\Sunmeat.Scribe.Markdown.csproj" />
-    <ProjectReference Include="..\Sunmeat.Scribe.Csv\Sunmeat.Scribe.Csv.csproj" />
-    <ProjectReference Include="..\Sunmeat.Scribe.Charts\Sunmeat.Scribe.Charts.csproj" />
-    <ProjectReference Include="..\Sunmeat.Scribe.Barcodes\Sunmeat.Scribe.Barcodes.csproj" />
-    <ProjectReference Include="..\Sunmeat.Scribe.Templates\Sunmeat.Scribe.Templates.csproj" />
+    <!--
+      All modules are compiled from their own projects and packed as assemblies in the
+      single Sunmeat.Scribe package. PrivateAssets=all keeps them out of the nuspec as
+      dependencies; internal projects are not published NuGet packages. Source consumers
+      that need module types directly reference the internal projects explicitly.
+    -->
+    <ProjectReference Include="..\Sunmeat.Scribe.Core\Sunmeat.Scribe.Core.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Pdf\Sunmeat.Scribe.Pdf.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Word\Sunmeat.Scribe.Word.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Excel\Sunmeat.Scribe.Excel.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Sunmeat.Scribe.PowerPoint\Sunmeat.Scribe.PowerPoint.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Html\Sunmeat.Scribe.Html.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Markdown\Sunmeat.Scribe.Markdown.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Csv\Sunmeat.Scribe.Csv.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Charts\Sunmeat.Scribe.Charts.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Barcodes\Sunmeat.Scribe.Barcodes.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\Sunmeat.Scribe.Templates\Sunmeat.Scribe.Templates.csproj" PrivateAssets="all" />
+
+    <!-- External runtime dependencies of the bundled modules are declared directly. -->
+    <PackageReference Include="DocumentFormat.OpenXml" />
+    <PackageReference Include="Markdig" />
+    <PackageReference Include="PDFsharp" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <PackageReference Include="ZXing.Net" />
   </ItemGroup>
 </Project>

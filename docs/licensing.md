@@ -10,9 +10,10 @@ Sunmeat.Scribe is distributed under the MIT License (see LICENSE). Copyright © 
 | System.Security.Cryptography.Pkcs | 8.0.2 | MIT | Direct patched override of PDFsharp's transitive 8.0.1. |
 | DocumentFormat.OpenXml | 3.5.1 | MIT | Word/Excel/PowerPoint. |
 | Markdig | 1.6.0 | BSD-2-Clause | Markdown import. |
-| SkiaSharp / SkiaSharp.NativeAssets.Linux.NoDependencies | 3.119.2 | MIT | PNG chart rasterization, image conversion. Native notices bundled in package. |
+| SkiaSharp / SkiaSharp.NativeAssets.Linux.NoDependencies / NativeAssets.Win32 / NativeAssets.macOS | 3.119.2 | MIT | PNG chart rasterization, image conversion. Linux, Windows and macOS native assets are resolved transitively by NuGet; native notices are bundled in those packages. |
+| DocumentFormat.OpenXml.Framework | 3.5.1 | MIT | Transitive Open XML SDK framework assembly. |
 | ZXing.Net | 0.16.11 | Apache-2.0 | QR/barcodes. |
-| DejaVu fonts | bundled | Bitstream Vera + Arev permissive notices | `assets/fonts/LICENSE_DEJAVU`; packed under `licenses/DejaVu-LICENSE.txt` in PDF package. |
+| DejaVu fonts | bundled | Bitstream Vera + Arev permissive notices | `assets/fonts/LICENSE_DEJAVU`; packed under `licenses/LICENSE_DEJAVU` in the single `Sunmeat.Scribe` package. |
 
 Test-only packages: PdfPig 0.1.16 (Apache-2.0), xunit 2.9.3 and xunit.runner.visualstudio 3.1.5 (Apache-2.0), Microsoft.NET.Test.Sdk 18.13.0 (MIT), coverlet.collector 6.0.4 (MIT), Microsoft.SourceLink.GitHub 10.0.405 (MIT), BenchmarkDotNet 0.15.8 (MIT, if benchmark runs are enabled).
 

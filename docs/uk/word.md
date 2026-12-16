@@ -1,6 +1,6 @@
 # Документи Word
 
-`Sunmeat.Scribe.Word` створює й редагує DOCX через Open XML SDK (3.5.1, MIT); Microsoft Word для генерації не потрібен.
+Підтримку DOCX включено до єдиного пакета `Sunmeat.Scribe` (внутрішня збірка модуля `Sunmeat.Scribe.Word`). Вона створює й редагує DOCX через Open XML SDK (3.5.1, MIT); Microsoft Word для генерації не потрібен.
 
 ```csharp
 Scribe.Word()

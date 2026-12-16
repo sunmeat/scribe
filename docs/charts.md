@@ -2,7 +2,7 @@
 
 ## Charts
 
-`Sunmeat.Scribe.Charts` provides `ScribeCharts.RenderSvg(chart)`, `RenderPng(chart, scale)`, `SaveSvg` and `SavePng`, using a neutral `ScribeChartDefinition` built by `ChartBuilder`.
+Chart support is included in the single `Sunmeat.Scribe` package (internal module assembly `Sunmeat.Scribe.Charts`). It provides `ScribeCharts.RenderSvg(chart)`, `RenderPng(chart, scale)`, `SaveSvg` and `SavePng`, using a neutral `ScribeChartDefinition` built by `ChartBuilder`.
 
 ```csharp
 var chart = Scribe.Chart()
