@@ -47,7 +47,7 @@ Scribe targets .NET **8, 9, 10, and 11**.
 
 There is exactly one package to install, **Sunmeat.Scribe 1.0.0**. It includes PDF, Word, Excel, PowerPoint, HTML, Markdown, CSV/TSV, charts, barcodes, templates, certificates, invoices and reports. No optional add-on packages or extra references are required.
 
-[Compatibility](https://github.com/sunmeat/scribe/blob/main/docs/compatibility.md) · [Getting started](https://github.com/sunmeat/scribe/blob/main/docs/getting-started.md) · [Building, installing and publishing](https://github.com/sunmeat/scribe/blob/main/docs/publishing.md)
+[Compatibility](https://github.com/sunmeat/scribe/blob/main/docs/compatibility.md) · [Getting started](https://github.com/sunmeat/scribe/blob/main/docs/getting-started.md) · [Building, installing and publishing](https://github.com/sunmeat/scribe/blob/main/docs/publishing.md) · [Release readiness](https://github.com/sunmeat/scribe/blob/main/RELEASE_READINESS.md)
 
 ## Quick start
 

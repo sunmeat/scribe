@@ -48,7 +48,7 @@ Scribe підтримує .NET **8, 9, 10 та 11**.
 
 Існує рівно один пакет для встановлення — **Sunmeat.Scribe 1.0.0**. Він містить PDF, Word, Excel, PowerPoint, HTML, Markdown, CSV/TSV, діаграми, штрихкоди, шаблони, сертифікати, рахунки та звіти. Додаткові пакети форматів чи інші посилання не потрібні.
 
-[Сумісність](https://github.com/sunmeat/scribe/blob/main/docs/uk/compatibility.md) · [Початок роботи](https://github.com/sunmeat/scribe/blob/main/docs/uk/getting-started.md) · [Збірка, встановлення й публікація](https://github.com/sunmeat/scribe/blob/main/docs/uk/publishing.md)
+[Сумісність](https://github.com/sunmeat/scribe/blob/main/docs/uk/compatibility.md) · [Початок роботи](https://github.com/sunmeat/scribe/blob/main/docs/uk/getting-started.md) · [Збірка, встановлення й публікація](https://github.com/sunmeat/scribe/blob/main/docs/uk/publishing.md) · [Готовність релізу](https://github.com/sunmeat/scribe/blob/main/RELEASE_READINESS.md)
 
 ## Швидкий старт
 
